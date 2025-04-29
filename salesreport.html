@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Sales Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #5f9ea0;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            height: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: white;
+        }
+        .summary {
+            background-color: #e0ffff;
+            border: 1px solid #5f9ea0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #5f9ea0;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #5f9ea0;
+            color: white;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #5f9ea0;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .button:hover {
+            background-color: #4682b4;
+        }
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MOTHER PHARMACY</h1>
+</header>
+
+<div class="container">
+    <div class="summary">
+        <h2>Latest Sales</h2>
+        <p>Total Sales Amount: <strong id="totalAmount">0.00</strong></p>
+        <p>Total Medicines Bought: <strong id="totalQuantity">0</strong></p>
+    </div>
+
+    <h3>Sales Details:</h3>
+    <table id="salesTable">
+        <thead>
+            <tr>
+                <th>Invoice Id</th>
+                <th>Date</th>
+                <th>Customer Name</th>
+                <th>Total Amount</th>
+                <th>Quantity</th>
+                <th>Dosage</th>
+                <th>Medicine Name</th>
+                <th>Phone No</th>
+            </tr>
+        </thead>
+       <tbody><tr><td>#1745951418</td><td>2025-04-29</td><td>Thavasi M</td><td>50.00</td><td>1</td><td>120</td><td>Jira</td><td>8072826637</td></tr>
+</tbody>
+    </table>
+
+    <a href="" class="button">Record New Sale</a>
+    <a href="Dashboard1.html" class="button">Back to Dashboard</a>
+</div>
+
+<footer>
+    <p>&copy; 2023 Mother Pharmacy. All rights reserved.</p>
+</footer>
+
+<script>
+    // Initialize the variables to store total sales amount and total quantity
+    let totalAmount = 0;
+    let totalQuantity = 0;
+
+    // Get all the rows in the table (excluding the header)
+    let rows = document.querySelectorAll('#salesTable tbody tr');
+
+    // Loop through each row to extract the values and update the totals
+    rows.forEach(function(row) {
+        let cells = row.getElementsByTagName('td');
+        
+        // Get the amount (4th column) and quantity (5th column)
+        let amount = parseFloat(cells[3].textContent); // Total amount
+        let quantity = parseInt(cells[4].textContent); // Quantity
+        
+        // Check if both the amount and quantity are valid numbers
+        if (!isNaN(amount) && !isNaN(quantity)) {
+            totalAmount += amount;  // Add amount to the total amount
+            totalQuantity += quantity;  // Add quantity to the total quantity
+        }
+    });
+
+    // Update the total amount and total quantity in the HTML
+    document.getElementById('totalAmount').textContent = totalAmount.toFixed(2);
+    document.getElementById('totalQuantity').textContent = totalQuantity;
+</script>
+
+</body>
+</html>
+
+      <th>Dosage</th>
+                <th>Medicine Name</th>
+                <th>Mob No</th>
+            
+            </tr>
+        </thead>
+      ody>
+
+
+<tr><td>#1745758184</td><td>2025-04-27</td><td>Srivarshan</td><td>400.00</td><td>10</td><td>120</td><td>Jira</td><td>98928321879</td></tr>
+<ttr>
+<tr><td>#1745758256</td><td>2025-04-27</td><td>Shree</td><td>360.00</td><td>4</td><td>120</td><td>Jira</td><td>873281726</td></tr>
+<tr><td>#17457585Sanjay</td><td>150.00</td><td>10</td><td>120</td><td>Jira</td><td>298787237</td></tr>
+<tr><td>#1745759059</td><td>2025-04-27</td><td>Srivarshan</td><td>2002000.00</td><td>50</td><td>120</td><td>Jira</td><td>987897898</td></tr>
+<tr><td>#1745759918</td><td>2025-04-27</td><td>Sweta</td><td>120.00</td><td>12</td><

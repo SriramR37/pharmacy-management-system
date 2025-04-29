@@ -1,0 +1,120 @@
+
+<html>
+    <title>Medicines</title>
+    <body>
+        <style>
+            body{
+                font-family: Arial, sans-serif;
+                background-color:#f0f8ff;
+            }
+            header{
+                background-color:cadetblue;
+                padding:15px;
+                text-align:center;
+                color:white;
+            }
+
+            .container{
+                background-color:white;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                border-radius:8px;
+                max-width:600px;
+                margin-left:32%;
+                margin-top:5%;
+                padding:10px;
+                box-shadow: ;
+            }
+            form{
+                display:flex;
+                flex-direction:column;
+            }
+            label{
+                margin: 10px 0 5px;
+            }
+            input[type="number"],[type="text"],[type="submit"],[type="date"]
+            {
+                padding:10px;
+                border-radius:8px;
+                margin-bottom:15px;
+
+            }
+            input[type="submit"]{
+                color:white;
+                background-color:cadetblue;
+                border:none;
+                cursor:pointer;
+            }
+            input[type="submit"]:hover{
+                background-color:black;
+            }
+            p{
+                text-align:center;
+            }
+
+            select{
+                padding:10px;
+                border-radius:8px;
+                margin-bottom:15px;
+            }
+            a{
+                text-decoration:none;
+                border-radius:5px;
+                background-color:cadetblue;
+                color:black;
+                padding:10px;
+                margin-top:5px;
+                width:fit-content;
+                margin-left:250px;
+            }
+            a:hover{
+                background-color:green;
+                color:black;
+                
+            }
+                
+            
+        </style>
+
+        <header>
+            <h1>
+                MOTHER PHARMACY 
+            </h1>
+        </header>
+
+        <div class="container">
+            <h2> Update medicine</h2>
+            <form action="updatemed.cgi" method="POST" class="addMedicineForm">
+                <label for="medicinename">Medicine name:</label>
+                <input type="text" name="medicinename" id="medicinename" required>
+            
+                <label for="dosage">Dosage:</label>
+                <input type="number" name="dosage" id="dosage">
+            
+                <label for="quantity">Quantity:</label>
+                <input type="number" name="quantity" id="quantity">
+            
+                <label for="price">Price:</label>
+                <input type="number" id="price" name="price" required>
+            
+                <label for="expdate">Expiry Date:</label>
+                <input type="date" id="expdate" name="expdate">
+            
+                <label for="availability">Availability:</label>
+                <select name="availability" required>
+                    <option value="In-Stock">In-Stock</option>
+                    <option value="Out-of-Stock">Out-of-Stock</option>
+                </select>
+            
+                <input type="submit" name="upmed" value="Update Medicine">
+                <a href="Medicinedash.html">Go Back</a>
+            </form>
+            
+            
+
+
+        </div>
+        <footer>
+            <p>&copy; 2025 Mother Pharmacy. All rights reserved.</p>
+        </footer>
+    </body>
+</html>

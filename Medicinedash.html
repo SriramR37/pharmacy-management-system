@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Inventory</title>
+    <style>
+        body {
+            background-color: azure;
+        }
+        header {
+            background-color: cadetblue;
+            padding: 8px;
+            text-align: center;
+            color: white;
+        }
+        .container {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            max-width: 600px;
+            box-shadow: 10px 0 5px;
+            border-radius: 8px;
+            background-color: white;
+            margin-top: 50px;
+            margin-left: 30%;
+        }
+        h2 {
+            text-align: center;
+        }
+        input[type="submit"], input[type="text"] {
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px;
+            background-color: cadetblue;
+            border: none;
+            color: white;
+        }
+        input[type="submit"]:hover {
+            background-color: green;
+        }
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            border: 1px solid cadetblue;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .search-box input[type="text"] {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            border-radius: 8px 0 0 8px;
+            outline: none;
+            color: black; /* Text color inside the search box */
+        }
+        .search-box button {
+            background-color: cadetblue;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 0 8px 8px 0;
+            color: white;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid cadetblue;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: cadetblue;
+            color: white;
+        }
+        a{
+            text-align-center;
+            margin-left:240px;
+            margin-top:20px;
+            text-decoration:none;
+            border-radius:5px;
+            background-color:cadetblue;
+            color:black;
+            width: fit-content;
+            padding:10px;
+        }
+        a:hover{
+            background-color:green;
+            color:black;
+        }
+    </style>
+</head>
+<body>
+    <header> 
+        <h1>Medicine Inventory</h1>
+    </header>
+    <div class="container">
+        <h2>Options</h2>
+        <input name="addmed" value="Add Medicine" type="submit" onclick="addmed()">    
+        <input name="upmed" value="Update Medicine" type="submit" onclick="upmed()">
+        <input name="delmed" value="Delete Medicine" type="submit" onclick="delmed()"> 
+        <input name="dismed" value="Display Medicine" type="submit" onclick="dispmed()">
+        <input name="searchmed" value="Search Medcine" type="submit" onclick="sermed()">
+        <a href="Dashboard1.html">Go to Dashboard</a>
+
+
+            <script>
+                function addmed() {
+                    window.location.href = "medicine.html";
+                }
+                function upmed() {
+                    window.location.href = "updatemed.html"
+                }   
+                function delmed() {
+                    window.location.href = "deletemed.html";
+                }
+                function dispmed() {
+                    window.location.href = "dispmed.cgi";
+                }
+                function sermed(){
+                    window.location.href="searchmed.cgi"
+                }
+                
+            </script>

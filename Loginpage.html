@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mother Pharmacy - Login</title>
+    <link rel="stylesheet" href="dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="login.css"> 
+</head>
+<body>
+
+    <div class="box">
+        <h1 class="head">Login Page</h1> 
+
+        <form action="login.cgi" method="post" >
+            <div class="field">
+                <label for="username">USERNAME:</label>
+                <input type="text" id="username" name="username" placeholder="Enter Your Username" autocomplete="off" required>
+            </div>
+
+            <div class="field">
+                <label for="password">PASSWORD:</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <div class="field button">
+                <button id="logbut">Login</button>
+            </div>
+        </form>
+
+        <div class="register">
+            <a href="register.html" class="reg">Register here</a>
+        </div>
+    </div>
+
+</body>
+</html>

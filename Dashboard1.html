@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pharmacy Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        header{
+            font-weight: bold;
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 120px;
+            left: 7px;
+            width: 200px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            background-color: cadetblue;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .navbar ul li {
+            border-bottom: 2px solid white;
+        }
+
+        .navbar ul li a {
+            color: white;
+            font-size: 20px;
+            text-decoration: none;
+            padding: 10px;
+            margin: 10px;
+            line-height: 2;
+            display: block;
+        }
+
+        .navbar ul li a:hover {
+            color: grey;
+        }
+
+        #infos {
+            margin-left: 250px; /* Leave space for navbar */
+            margin-top: 150px;
+            padding: 20px;
+        }
+
+        .infos {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .infos li a {
+            background-color: darkcyan;
+            border-radius: 100px;
+            text-align: center;
+            padding: 60px 20px;
+            text-decoration: none;
+            color: white;
+            font-size: 24px;
+            font-weight:lighter;
+            display: block;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .infos li a:hover {
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        header {
+            background-color: cadetblue;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                position: static;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            #infos {
+                margin-left: 0;
+                margin-top: 0;
+            }
+        }
+    </style>
+
+<script>
+    // Prevent back button
+    history.pushState(null, document.title, location.href);
+    window.addEventListener('popstate', function (event) {
+        history.pushState(null, document.title, location.href);
+    });
+
+    function logout(event) {
+        event.preventDefault();
+        sessionStorage.clear();
+        window.location.replace("Loginpage.html");
+    }
+
+    // Fetch low stock status and update Out of Stock color
+    function checkLowStock() {
+        fetch('checklowstock.cgi')
+            .then(response => response.text())
+            .then(data => {
+                if (data.trim() === "1") {
+                    document.getElementById('outofstock-link').style.color = 'red';
+                    document.getElementById('outofstock-link').style.fontWeight = 'bold';
+                } else {
+                    document.getElementById('outofstock-link').style.color = 'white';
+                    document.getElementById('outofstock-link').style.fontWeight = 'normal';
+                }
+            })
+            .catch(error => {
+                console.error('Error checking low stock:', error);
+            });
+    }
+
+    // Fetch expired stock status and update Expired color
+    function checkExpired() {
+        fetch('checkexpdate.cgi')
+            .then(response => response.text())
+            .then(data => {
+                if (data.trim() === "1") {
+                    document.getElementById('expired-link').style.color = 'red';
+                    document.getElementById('expired-link').style.fontWeight = 'bold';
+                } else {
+                    document.getElementById('expired-link').style.color = 'white';
+                    document.getElementById('expired-link').style.fontWeight = 'normal';
+                }
+            })
+            .catch(error => {
+                console.error('Error checking expired stock:', error);
+            });
+    }
+
+    window.onload = function() {
+        checkLowStock();
+        checkExpired(); // add this
+    }
+</script>
+
+    
+</head>
+
+<body>
+    <header>Mother Pharmacy</header>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <center>
+                <img src="https://webdosolutions.net/wp-content/uploads/2023/09/user-icon-2048x2048-ihoxz4vq-1024x1024.png" alt="user" style="border-radius:50%; width:100px; height:100px;">
+                <h2 style="color:white;"><b>Admin</b></h2>
+            </center>
+            <li style="border-top:2px solid white"><a href="#infos">Dashboard</a></li>
+            <li><a href="Medicinedash.html">Medicine</a></li>
+            <li><a href="sales.html">Billing</a></li>
+            <li><a href="Loginpage.html" onclick="logout()">Log out</a></li>
+        </ul>
+    </nav>
+
+    <section id="infos">
+        <ul class="infos">
+            <li><a href="oos.cgi" id="outofstock-link">Out of Stock</a></li>
+            <li><a href="exp.cgi" id="expired-link">Expired Stocks</a></li>
+            <li><a href="totalinvoice.html">Total Invoice</a></li>
+            <li><a href="salesreport.html">Latest Sales</a></li>
+        </ul>
+    </section>
+</body>
+</html>

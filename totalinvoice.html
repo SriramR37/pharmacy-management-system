@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice History</title>
+    <style>
+       body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff; 
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #5f9ea0; 
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: white;
+        }
+        .summary {
+            background-color: #e0ffff;
+            border: 1px solid #5f9ea0; 
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #5f9ea0; 
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #5f9ea0; 
+            color: white;
+        }
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #5f9ea0; 
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .button:hover {
+            background-color: #4682b4; 
+        }
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        button{
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #5f9ea0; 
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            border-color:#5f9ea0 ;
+        }
+        button:hover{
+            background-color: #4682b4;
+            border-color: #5f9ea0;
+        }
+    </style>
+
+<script>
+    function updateSummary() {
+        var table = document.querySelector("table tbody");
+        var rows = table.querySelectorAll("tr");
+        var invoiceCount = 0;
+        var totalAmount = 0;
+        var noInvoiceRow = null;
+    
+        rows.forEach(function(row) {
+            var cells = row.querySelectorAll("td");
+    
+            if (cells.length === 1 && cells[0].colSpan == 9) {
+                noInvoiceRow = row;
+                return;
+            }
+    
+            if (cells.length === 8) { // Corrected from 9 to 8
+                invoiceCount++;
+                var amount = parseFloat(cells[3].textContent);
+                if (!isNaN(amount)) {
+                    totalAmount += amount;
+                }
+            }
+        });
+    
+        if (invoiceCount > 0 && noInvoiceRow) {
+            noInvoiceRow.remove();
+        }
+    
+        document.getElementById('totalInvoices').textContent = invoiceCount;
+        document.getElementById('totalAmount').textContent = "₹" + totalAmount.toFixed(2);
+    }
+    
+    window.onload = updateSummary;
+</script>
+
+    
+
+</head>
+<body>
+
+<header>
+    <h1>MOTHER PHARMACY</h1>
+</header>
+
+<div class="container">
+    <div class="summary">
+        <h2>Total Invoices Generated</h2>
+        <p>Total Invoices: <strong id="totalInvoices">0</strong></p>
+        <p>Total Amount: <strong id="totalAmount">₹0.00</strong></p>
+    </div>
+
+    <h3>Invoice History:</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Invoice Number</th>
+                <th>Date</th>
+                <th>Customer Name</th>
+                <th>Total Amount</th>
+                <th>Quantity</th>
+                <th>Dosage</th>
+                <th>Medicine Name</th>
+                <th>Mob No</th>
+            
+            </tr>
+        </thead>
+        <tbody>
+
+
+<tr><td>#1745758184</td><td>2025-04-27</td><td>Srivarshan</td><td>400.00</td><td>10</td><td>120</td><td>Jira</td><td>98928321879</td></tr>
+<tr><td>#1745758256</td><td>2025-04-27</td><td>Shree</td><td>360.00</td><td>4</td><td>120</td><td>Jira</td><td>873281726</td></tr>
+<tr><td>#1745758584</td><td>2025-04-27</td><td>Sanjay</td><td>150.00</td><td>10</td><td>120</td><td>Jira</td><td>298787237</td></tr>
+<tr><td>#1745759059</td><td>2025-04-27</td><td>Srivarshan</td><td>2000.00</td><td>50</td><td>120</td><td>Jira</td><td>987897898</td></tr>
+<tr><td>#1745760327</td><td>2025-04-27</td><td>Sanjay</td><td>400.00</td><td>10</td><td>120</td><td>Jira</td><td>28927398172</td></tr>
+<tr><td>#1745763160</td><td>2025-04-27</td><td>Sri</td><td>1440.00</td><td>12</td><td>120</td><td>Jira</td><td>9248028429</td></tr>
+<tr><td>#1745951418</td><td>2025-04-29</td><td>Thavasi M</td><td>50.00</td><td>1</td><td>120</td><td>Jira</td><td>8072826637</td></tr>
+</tbody>
+    </table>
+
+    <a href="sales.html" class="button">Generate New Invoice</a>
+    <a href="Dashboard1.html" class="button">Back to Dashboard</a>
+    <button onclick="window.print()">Print Total Invoices</button>
+    
+</div>
+
+<footer>
+    <p>&copy; 2025 Mother Pharmacy. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
