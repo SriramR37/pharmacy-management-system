@@ -1,0 +1,49 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define FILENAME "C:/Apache24/cgi-bin/users.txt"
+
+int main() {
+    char *data;
+    char username[50];
+    char password[50];
+
+    // Print the HTTP header
+    printf("Content-type: text/html\n\n");
+
+    // Get the data from the environment variable
+    data = getenv("CONTENT_LENGTH");
+    if (data == NULL) {
+        printf("<html><body><h1>Error: No data received.</h1></body></html>");
+        return 1;
+    }
+
+    // Get the length of the data
+    int length = atoi(data);
+    char *input = malloc(length + 1);
+    fread(input, 1, length, stdin);
+    input[length] = '\0';
+
+    // Parse the input data
+    sscanf(input, "username=%49[^&]&password=%49s", username, password);
+
+    // Open the file in append mode
+    FILE *file = fopen(FILENAME, "a");
+    if (file == NULL) {
+        printf("<html><body><h1>Error opening file!</h1></body></html>");
+        free(input);
+        return 1;
+    }
+
+    // Write the username and password to the file
+    fprintf(file, "%s %s\n", username, password);
+    fclose(file);
+
+    // Free allocated memory
+    free(input);
+
+    // Print success message
+    printf("<html><body><h1>Registration successful!</h1></body></html>");
+    return 0;
+}

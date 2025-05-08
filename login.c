@@ -75,22 +75,24 @@ int main() {
     if (found) {
         // Redirect to dashboard
         printf("Status: 302 Found\r\n");
-        printf("Location: /dashboard.html\r\n\r\n");
+        printf("Location: /Dashboard1.html\r\n\r\n");
     } else {
         // Stay on login page or show error
         printf("Content-type: text/html\n\n");
-        printf("<html><head><style>\n");
-        printf("body {font-family: Arial, sans-serif; background-color: #f0f8ff; margin: 0; padding: 0; text-align: center;}\n");
-        printf(".container {background-color: gray; color: white; padding: 30px; border-radius: 8px; width: 50%%; margin: 100px auto;}\n");
-        printf(".button {padding: 10px 20px; background-color: cadetblue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px;}\n");
-        printf(".button:hover {background-color: #4682b4;}\n");
-        printf("</style></head>\n");
-        printf("<body>\n");
-        printf("<div class='container'>\n");
-        printf("<h1>Invalid username or password.</h1>\n");
-        printf("<a href='Loginpage.html' class='button'>Back</a>\n");
-        printf("</div>\n");
-        printf("</body></html>\n");
+printf("<html><head><style>"
+       "body { margin: 0; padding: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background-color: cadetblue; }"
+       ".message-box { background-color: white; padding: 40px; border-radius: 10px; text-align: center; color: red; }"
+       ".back-button { margin-top: 20px; padding: 10px 20px; background-color: black; color: white; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; }"
+       ".back-button:hover { background-color: green; }"
+       "</style></head><body>"
+       "<div class='message-box'>"
+       "<h1>Invalid username or password.</h1>"
+       "<a href='Loginpage.html' class='back-button'>Back to Login</a>"
+       "</div>"
+       "</body></html>");
+
+        
+        
     }
 
     return 0;
